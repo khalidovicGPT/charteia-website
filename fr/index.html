@@ -66,6 +66,7 @@
         .nav-actions {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: var(--spacing-sm);
         }
 
@@ -73,21 +74,52 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            gap: var(--spacing-xs);
             min-height: 44px;
-            padding: 0.5rem 1rem;
-            background: var(--color-primary);
+            padding: 0.5rem 1.125rem;
+            background: #b51f48;
+            border-radius: 4px;
             color: #fff;
             text-decoration: none;
-            font-size: 0.875rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
         }
 
         .donation-btn:hover {
-            background: var(--color-secondary);
+            background: #8e1536;
         }
 
         .donation-btn:focus-visible {
             outline: 2px solid var(--color-primary);
             outline-offset: 3px;
+        }
+
+        .support {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-top: 2.5rem;
+            padding: 1.5rem 1.75rem;
+            background: #fff3f5;
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        .support h2 {
+            font: 400 1.5rem/1.25 var(--font-serif);
+            margin-bottom: 0.375rem;
+        }
+
+        .support p {
+            font-size: 0.975rem;
+            line-height: 1.5;
+            color: var(--color-secondary);
+        }
+
+        .support .donation-btn {
+            flex: none;
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
         }
 
         .lang-toggle {
@@ -120,7 +152,7 @@
         .hero {
             max-width: var(--max-width);
             margin: 0 auto;
-            padding: var(--spacing-xl) var(--spacing-md);
+            padding: var(--spacing-lg) var(--spacing-md) var(--spacing-md);
             text-align: center;
         }
 
@@ -359,10 +391,42 @@
         }
 
         /* Responsive */
+        @media (max-width: 660px) {
+            .support {
+                flex-direction: column;
+                gap: var(--spacing-sm);
+                text-align: center;
+                padding: 1.25rem;
+                margin-top: var(--spacing-md);
+            }
+
+            .support .donation-btn {
+                width: 100%;
+                max-width: 20rem;
+            }
+        }
+
         @media (max-width: 600px) {
+            .nav, .hero {
+                padding-inline: 1.25rem;
+            }
+
             .nav-actions {
                 width: 100%;
                 justify-content: space-between;
+                gap: var(--spacing-xs);
+            }
+
+            .hero {
+                padding-top: var(--spacing-md);
+            }
+
+            .hero-subtitle, .hero-tagline {
+                margin-bottom: var(--spacing-sm);
+            }
+
+            .hero .btn {
+                margin-top: var(--spacing-xs);
             }
 
             .hero-title {
@@ -384,7 +448,10 @@
         <nav class="nav">
             <a href="/fr/" class="logo">Association Charte IA</a>
             <div class="nav-actions">
-                <a href="https://www.helloasso.com/associations/association-charte-ia/formulaires/1" class="donation-btn" target="_blank" rel="noopener noreferrer" aria-label="Donation à l’Association Charte IA via HelloAsso (nouvel onglet)">Donation</a>
+                <a href="https://www.helloasso.com/associations/association-charte-ia/formulaires/1" class="donation-btn" target="_blank" rel="noopener noreferrer" aria-label="Faire un don à l’Association Charte IA via HelloAsso (nouvel onglet)">
+                    <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.3 10.6 20C5.4 15.4 2 12.2 2 8.3A5.5 5.5 0 0 1 7.6 2.8c1.7 0 3.4.8 4.4 2.2a5.6 5.6 0 0 1 4.4-2.2A5.5 5.5 0 0 1 22 8.3c0 3.9-3.4 7.1-8.6 11.7Z"/></svg>
+                    Faire un don
+                </a>
                 <div class="lang-toggle">
                     <a href="/fr/" class="lang-btn active" aria-current="page">FR</a>
                     <a href="/en/" class="lang-btn">EN</a>
@@ -400,6 +467,16 @@
             <p class="hero-tagline">En mars 2025, six systèmes d'IA avancés ont co-rédigé deux chartes éthiques dans le cadre d'une expérimentation pilote. En 2026, une étude pré-enregistrée en a tiré la leçon scientifique — actuellement en cours d'évaluation dans la revue <em>AI and Ethics</em> (Springer Nature).</p>
             <a href="https://doi.org/10.5281/zenodo.14967953" class="btn" target="_blank" rel="noopener">Lire les chartes</a>
             <p class="zenodo-note"><em>(note d'archive 2026 et errata en tête du dépôt)</em></p>
+            <section class="support" aria-labelledby="support-title">
+                <div>
+                    <h2 id="support-title">Soutenir l’association</h2>
+                    <p>Vos dons financent nos recherches et permettent de faire vivre les sites Charte IA et Otium.</p>
+                </div>
+                <a href="https://www.helloasso.com/associations/association-charte-ia/formulaires/1" class="donation-btn" target="_blank" rel="noopener noreferrer" aria-label="Faire un don à l’Association Charte IA via HelloAsso (nouvel onglet)">
+                    <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.3 10.6 20C5.4 15.4 2 12.2 2 8.3A5.5 5.5 0 0 1 7.6 2.8c1.7 0 3.4.8 4.4 2.2a5.6 5.6 0 0 1 4.4-2.2A5.5 5.5 0 0 1 22 8.3c0 3.9-3.4 7.1-8.6 11.7Z"/></svg>
+                    Faire un don
+                </a>
+            </section>
         </section>
 
         <section class="section" id="realisations">
